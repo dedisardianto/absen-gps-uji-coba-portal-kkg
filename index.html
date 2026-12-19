@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Absen GPS Uji Coba Portal KKG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef3f1;
+        --surface: #ffffff;
+        --surface-2: #f4f8f6;
+        --ink: #16302a;
+        --muted: #5b6f68;
+        --line: #d7e2dc;
+        --teal: #0c5b4c;
+        --teal-strong: #08463a;
+        --teal-soft: #e2efe9;
+        --gold: #c08a1e;
+        --gold-soft: #faf0da;
+        --wa: #128c4b;
+        --danger: #b3261e;
+        --danger-soft: #fdecea;
+        --ok: #137547;
+        --ok-soft: #e4f3ea;
+        --shadow: 0 18px 45px rgba(12, 60, 48, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1714;
+          --surface: #16211d;
+          --surface-2: #1b2924;
+          --ink: #e8f1ed;
+          --muted: #a7bab2;
+          --line: #2b3d36;
+          --teal: #2f9e82;
+          --teal-strong: #57bd9f;
+          --teal-soft: #1d332b;
+          --gold: #e0aa3e;
+          --gold-soft: #33290f;
+          --wa: #1faa5c;
+          --danger: #ff8a80;
+          --danger-soft: #3a1d1a;
+          --ok: #5fce96;
+          --ok-soft: #173325;
+          --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(135deg, var(--teal-strong), var(--teal) 60%, #12806a);
+        color: #f2f8f5;
+        border-radius: 24px;
+        padding: 28px 26px 24px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -70px; top: -70px;
+        width: 230px; height: 230px;
+        border-radius: 50%;
+        border: 34px solid rgba(255, 255, 255, 0.07);
+        pointer-events: none;
+      }
+      .hero .badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      .hero h1 { margin: 0 0 6px; font-size: clamp(1.45rem, 4.5vw, 2.1rem); line-height: 1.2; font-weight: 800; max-width: 22ch; }
+      .hero .sub { margin: 0 0 18px; color: #cfe6dc; font-size: 1rem; max-width: 56ch; }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+      .meta span {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 7px 13px; border-radius: 999px;
+        font-size: 0.88rem; font-weight: 600;
+      }
+      .meta svg { flex: none; }
+
+      /* ---------- Layout ---------- */
+      .grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (min-width: 920px) {
+        .grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); }
+        .side { position: sticky; top: 16px; }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      .card + .card { margin-top: 18px; }
+      .card h2 { margin: 0 0 4px; font-size: 1.12rem; font-weight: 800; }
+      .card .lead { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; }
+
+      /* ---------- Form ---------- */
+      .step { margin-top: 22px; }
+      .step:first-of-type { margin-top: 4px; }
+      .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .step-num {
+        flex: none; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--teal); color: #fff;
+        display: grid; place-items: center;
+        font-size: 0.85rem; font-weight: 800;
+      }
+      .step-head h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+      fieldset { border: 0; margin: 0; padding: 0; }
+      legend { padding: 0; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+      .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      @media (max-width: 560px) { .days { grid-template-columns: 1fr; } }
+      .day-card { position: relative; cursor: pointer; display: block; }
+      .day-card input {
+        position: absolute; inset: 0; margin: 0; cursor: pointer; z-index: 1;
+        appearance: none; -webkit-appearance: none;
+        background: transparent; border: 0; border-radius: 14px;
+      }
+      .day-card .box {
+        display: block;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: var(--surface-2);
+        min-height: 44px;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .day-card .d1 { font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .day-card .d2 { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+      .today-tag {
+        background: var(--gold-soft); color: var(--gold);
+        font-size: 0.7rem; font-weight: 800; letter-spacing: 0.03em;
+        padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
+      }
+      .day-card input:checked + .box { border-color: var(--teal); background: var(--teal-soft); }
+      .day-card input:focus-visible + .box { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+      .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      @media (max-width: 560px) { .roles { grid-template-columns: 1fr; } }
+      .role-card { position: relative; cursor: pointer; display: block; }
+      .role-card input {
+        position: absolute; inset: 0; margin: 0; cursor: pointer; z-index: 1;
+        appearance: none; -webkit-appearance: none;
+        background: transparent; border: 0; border-radius: 14px;
+      }
+      .role-card .box {
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: var(--surface-2);
+        text-align: center;
+        font-weight: 700;
+        min-height: 44px;
+        display: flex; align-items: center; justify-content: center;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .role-card input:checked + .box { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-strong); }
+      .role-card input:focus-visible + .box { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .hint { color: var(--muted); font-size: 0.86rem; margin: 10px 0 0; }
+
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+      .field label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+      .field .req { color: var(--danger); }
+      .field input[type="text"], .field select {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: 1rem;
+      }
+      .field input:focus, .field select:focus { outline: 3px solid var(--teal-soft); border-color: var(--teal); }
+      .field.full { grid-column: 1 / -1; }
+      .error { display: none; color: var(--danger); font-size: 0.85rem; font-weight: 600; margin-top: 6px; }
+      .field.invalid input, .field.invalid select { border-color: var(--danger); }
+      .field.invalid .error { display: block; }
+
+      /* ---------- GPS panel ---------- */
+      .gps {
+        border: 1.5px dashed var(--teal);
+        background: var(--teal-soft);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .gps p { margin: 0 0 12px; font-size: 0.92rem; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 50px;
+        padding: 12px 20px;
+        border-radius: 13px;
+        border: 1.5px solid transparent;
+        font: inherit; font-weight: 800; font-size: 0.98rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: filter 0.15s, opacity 0.15s;
+      }
+      .btn:active { filter: brightness(0.94); }
+      .btn[disabled], .btn.disabled { opacity: 0.45; pointer-events: none; }
+      .btn-primary { background: var(--teal); color: #fff; }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-ghost { background: transparent; border-color: var(--line); color: var(--muted); }
+      .btn-block { width: 100%; }
+      .gps-status { margin-top: 12px; font-size: 0.92rem; font-weight: 600; display: none; }
+      .gps-status.show { display: block; }
+      .gps-status.ok { color: var(--ok); }
+      .gps-status.err { color: var(--danger); }
+      .coords {
+        display: none;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .coords.show { display: grid; }
+      @media (max-width: 560px) { .coords { grid-template-columns: 1fr; } }
+      .coord {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 13px;
+      }
+      .coord .k { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+      .coord .v { font-weight: 700; font-variant-numeric: tabular-nums; word-break: break-all; }
+      .map-link { display: none; margin-top: 12px; font-weight: 700; color: var(--teal-strong); padding: 6px 0; }
+      .map-link.show { display: inline-block; }
+
+      /* ---------- Preview & actions ---------- */
+      .preview {
+        width: 100%;
+        min-height: 230px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface-2);
+        color: var(--ink);
+        padding: 14px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.86rem;
+        line-height: 1.6;
+        resize: vertical;
+      }
+      .preview:focus { outline: 3px solid var(--teal-soft); border-color: var(--teal); }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+      @media (max-width: 560px) { .actions { grid-template-columns: 1fr; } }
+      .send-note { margin: 12px 0 0; font-size: 0.88rem; color: var(--muted); }
+      .send-note strong { color: var(--ink); }
+      .copied { display: none; margin-top: 10px; background: var(--ok-soft); color: var(--ok); font-weight: 700; font-size: 0.9rem; padding: 10px 14px; border-radius: 12px; }
+      .copied.show { display: block; }
+      .reset-row { margin-top: 16px; text-align: center; }
+      .reset-row .btn { min-height: 44px; padding: 9px 18px; font-size: 0.9rem; }
+
+      /* ---------- Sidebar ---------- */
+      .sched { list-style: none; margin: 0; padding: 0; }
+      .sched li { display: flex; gap: 13px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .sched li:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .sched .datebox {
+        flex: none; width: 52px; height: 52px; border-radius: 13px;
+        background: var(--teal-soft); color: var(--teal-strong);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        line-height: 1.1;
+      }
+      .sched .datebox b { font-size: 1.15rem; }
+      .sched .datebox small { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+      .sched .t { font-weight: 700; }
+      .sched .s { color: var(--muted); font-size: 0.87rem; }
+      .people { list-style: none; margin: 0; padding: 0; }
+      .people li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+      .people li:last-child { border-bottom: 0; padding-bottom: 2px; }
+      .people .role { color: var(--muted); flex: none; }
+      .people .name { font-weight: 700; text-align: right; }
+      .howto { margin: 0; padding-left: 20px; }
+      .howto li { margin-bottom: 8px; font-size: 0.94rem; }
+      .howto li:last-child { margin-bottom: 0; }
+      .tips { margin: 0; padding-left: 20px; }
+      .tips li { margin-bottom: 7px; font-size: 0.94rem; }
+      .tips li:last-child { margin-bottom: 0; }
+      footer { margin-top: 22px; text-align: center; color: var(--muted); font-size: 0.86rem; }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <span class="badge">Uji Coba Portal KKG</span>
+        <h1>Penyusunan Silabus Gerakan Sekolah Ramadhan</h1>
+        <p class="sub">Absen GPS untuk peserta KKG PAI SD dan SMP. Isi formulir di bawah saat sudah berada di lokasi kegiatan, lalu teruskan teks absennya ke admin atau ketua KKG.</p>
+        <div class="meta">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Selasa–Kamis, 22–24 Desember 2026
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            09.00–11.30 WIB
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Dinas Pendidikan Kota Sungai Penuh
+          </span>
+        </div>
+      </header>
+
+      <div class="grid">
+        <main>
+          <section class="card" aria-labelledby="form-title">
+            <h2 id="form-title">Formulir Absen GPS</h2>
+            <p class="lead">Satu kali absen untuk setiap hari kegiatan. Pastikan GPS/lokasi HP menyala dan internet aktif.</p>
+
+            <form id="absen-form" novalidate>
+              <div class="step">
+                <div class="step-head"><span class="step-num">1</span><h3>Pilih hari kegiatan</h3></div>
+                <fieldset>
+                  <legend class="sr-only">Hari kegiatan</legend>
+                  <div class="days">
+                    <label class="day-card">
+                      <input type="radio" name="day" value="Hari ke-1 — Selasa, 22 Desember 2026" data-date="2026-12-22" checked />
+                      <span class="box">
+                        <span class="d1">Hari ke-1 <span class="today-tag" data-today="2026-12-22" hidden>Hari ini</span></span>
+                        <span class="d2">Selasa, 22 Desember 2026</span>
+                      </span>
+                    </label>
+                    <label class="day-card">
+                      <input type="radio" name="day" value="Hari ke-2 — Rabu, 23 Desember 2026" data-date="2026-12-23" />
+                      <span class="box">
+                        <span class="d1">Hari ke-2 <span class="today-tag" data-today="2026-12-23" hidden>Hari ini</span></span>
+                        <span class="d2">Rabu, 23 Desember 2026</span>
+                      </span>
+                    </label>
+                    <label class="day-card">
+                      <input type="radio" name="day" value="Hari ke-3 — Kamis, 24 Desember 2026" data-date="2026-12-24" />
+                      <span class="box">
+                        <span class="d1">Hari ke-3 <span class="today-tag" data-today="2026-12-24" hidden>Hari ini</span></span>
+                        <span class="d2">Kamis, 24 Desember 2026</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="step">
+                <div class="step-head"><span class="step-num">2</span><h3>Pilih peran</h3></div>
+                <fieldset>
+                  <legend class="sr-only">Peran peserta</legend>
+                  <div class="roles">
+                    <label class="role-card">
+                      <input type="radio" name="role" value="Guru Peserta" checked />
+                      <span class="box">Guru Peserta</span>
+                    </label>
+                    <label class="role-card">
+                      <input type="radio" name="role" value="Ketua KKG" />
+                      <span class="box">Ketua KKG</span>
+                    </label>
+                    <label class="role-card">
+                      <input type="radio" name="role" value="Fasilitator" />
+                      <span class="box">Fasilitator</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <p class="hint" id="role-hint">Ketua KKG PAI SD: Ihsan, S.PdI &middot; Ketua KKG PAI SMP: Indra Kusuma, S.PdI &middot; Fasilitator: Dedi Sardianto.</p>
+              </div>
+
+              <div class="step">
+                <div class="step-head"><span class="step-num">3</span><h3>Isi identitas</h3></div>
+                <div class="fields">
+                  <div class="field full" id="field-name">
+                    <label for="name">Nama lengkap <span class="req">*</span></label>
+                    <input type="text" id="name" name="name" autocomplete="name" list="name-suggestions" placeholder="Contoh: Ihsan, S.PdI" />
+                    <datalist id="name-suggestions">
+                      <option value="Ihsan, S.PdI"></option>
+                      <option value="Indra Kusuma, S.PdI"></option>
+                      <option value="Edi Wahyudi, S.Pd, M.Pd"></option>
+                      <option value="Dedi Sardianto"></option>
+                    </datalist>
+                    <p class="error">Nama lengkap wajib diisi.</p>
+                  </div>
+                  <div class="field" id="field-group">
+                    <label for="group">Kelompok <span class="req">*</span></label>
+                    <select id="group" name="group">
+                      <option value="">— Pilih kelompok —</option>
+                      <option value="KKG PAI SD">KKG PAI SD</option>
+                      <option value="KKG PAI SMP">KKG PAI SMP</option>
+                      <option value="Dinas Pendidikan">Dinas Pendidikan</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <p class="error">Kelompok wajib dipilih.</p>
+                  </div>
+                  <div class="field" id="field-school">
+                    <label for="school">Sekolah / instansi <span class="req">*</span></label>
+                    <input type="text" id="school" name="school" autocomplete="organization" placeholder="Nama sekolah atau instansi" />
+                    <p class="error">Sekolah/instansi wajib diisi.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-head"><span class="step-num">4</span><h3>Ambil lokasi GPS</h3></div>
+                <div class="gps">
+                  <p>Tekan tombol di bawah saat sudah berada di lokasi kegiatan, lalu <strong>izinkan akses lokasi</strong> bila HP memintanya.</p>
+                  <button type="button" class="btn btn-primary btn-block" id="gps-btn">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span id="gps-btn-text">Ambil lokasi GPS saya</span>
+                  </button>
+                  <p class="gps-status" id="gps-status" role="status" aria-live="polite"></p>
+                  <div class="coords" id="coords">
+                    <div class="coord"><div class="k">Lintang</div><div class="v" id="coord-lat">—</div></div>
+                    <div class="coord"><div class="k">Bujur</div><div class="v" id="coord-lng">—</div></div>
+                    <div class="coord"><div class="k">Ketepatan</div><div class="v" id="coord-acc">—</div></div>
+                  </div>
+                  <a class="map-link" id="map-link" href="#" target="_blank" rel="noopener">Lihat lokasi di peta &rarr;</a>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-head"><span class="step-num">5</span><h3>Kirim teks absen</h3></div>
+                <label class="sr-only" for="preview">Teks absen yang akan dikirim</label>
+                <textarea class="preview" id="preview" readonly placeholder="Teks absen akan muncul di sini setelah identitas terisi dan lokasi GPS berhasil diambil."></textarea>
+                <div class="actions">
+                  <button type="button" class="btn btn-primary" id="copy-btn" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Salin teks absen
+                  </button>
+                  <a class="btn btn-wa disabled" id="wa-btn" href="#" target="_blank" rel="noopener" aria-disabled="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                    Kirim via WhatsApp
+                  </a>
+                </div>
+                <div class="copied" id="copied" role="status" aria-live="polite">Teks absen tersalin. Tempel dan kirimkan ke admin atau ketua KKG.</div>
+                <p class="send-note">Absen tercatat setelah teks di atas <strong>diteruskan ke admin atau ketua KKG</strong> — halaman ini hanya membentuk teksnya, tidak menyimpan isian Bapak/Ibu.</p>
+                <div class="reset-row">
+                  <button type="button" class="btn btn-ghost" id="reset-btn">Ulangi dari awal</button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </main>
+
+        <aside class="side">
+          <section class="card" aria-labelledby="sched-title">
+            <h2 id="sched-title">Jadwal Kegiatan</h2>
+            <p class="lead">Pukul 09.00–11.30 WIB di Dinas Pendidikan Kota Sungai Penuh.</p>
+            <ul class="sched">
+              <li>
+                <span class="datebox"><b>22</b><small>Des</small></span>
+                <span>
+                  <span class="t">Hari ke-1 — Selasa</span><br />
+                  <span class="s">Penyusunan Silabus Gerakan Sekolah Ramadhan</span>
+                </span>
+              </li>
+              <li>
+                <span class="datebox"><b>23</b><small>Des</small></span>
+                <span>
+                  <span class="t">Hari ke-2 — Rabu</span><br />
+                  <span class="s">Penyusunan Silabus Gerakan Sekolah Ramadhan</span>
+                </span>
+              </li>
+              <li>
+                <span class="datebox"><b>24</b><small>Des</small></span>
+                <span>
+                  <span class="t">Hari ke-3 — Kamis</span><br />
+                  <span class="s">Penyusunan Silabus Gerakan Sekolah Ramadhan</span>
+                </span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" aria-labelledby="people-title">
+            <h2 id="people-title">Susunan Kegiatan</h2>
+            <p class="lead">Pimpinan, pemantau, fasilitator, dan ketua KKG pada uji coba ini.</p>
+            <ul class="people">
+              <li><span class="role">Kepala Dinas</span><span class="name">Bovi Handriyanto</span></li>
+              <li><span class="role">Kabid PTK</span><span class="name">Deri Nopalion</span></li>
+              <li><span class="role">Kasi PTK SD dan SMP</span><span class="name">Yusuf, H, S.Pd</span></li>
+              <li><span class="role">Kasi PTK PAUD/PNF</span><span class="name">Evhi Suryani, S.Sos</span></li>
+              <li><span class="role">Fasilitator</span><span class="name">Dedi Sardianto</span></li>
+              <li><span class="role">Ketua KKG PAI SD</span><span class="name">Ihsan, S.PdI</span></li>
+              <li><span class="role">Ketua KKG PAI SMP</span><span class="name">Indra Kusuma, S.PdI</span></li>
+              <li><span class="role">Anggota KKG PAI SMP</span><span class="name">Edi Wahyudi, S.Pd, M.Pd</span></li>
+            </ul>
+          </section>
+
+          <section class="card" aria-labelledby="how-title">
+            <h2 id="how-title">Cara Absen</h2>
+            <ol class="howto">
+              <li>Pilih hari kegiatan dan peran sesuai tugas Bapak/Ibu.</li>
+              <li>Isi nama lengkap, kelompok, dan sekolah/instansi.</li>
+              <li>Tekan <strong>“Ambil lokasi GPS saya”</strong> dan izinkan akses lokasi.</li>
+              <li>Tekan <strong>“Kirim via WhatsApp”</strong> (atau salin teksnya) lalu kirim ke admin/ketua KKG.</li>
+            </ol>
+          </section>
+
+          <section class="card" aria-labelledby="tips-title">
+            <h2 id="tips-title">Jika GPS Gagal</h2>
+            <ul class="tips">
+              <li>Pastikan fitur Lokasi/GPS HP menyala dan izin lokasi untuk browser diberikan.</li>
+              <li>Coba lagi di dekat jendela atau di luar ruangan agar sinyal GPS lebih kuat.</li>
+              <li>Periksa koneksi internet, lalu tekan tombol GPS sekali lagi.</li>
+              <li>Bila tetap gagal, sampaikan ke admin atau ketua KKG — jangan mengisi koordinat sembarangan.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <footer>Uji coba Portal Pemantauan KKG &middot; Dinas Pendidikan Kota Sungai Penuh</footer>
+    </div>
+
+    <script>
+      (function () {
+        var form = document.getElementById("absen-form");
+        var nameInput = document.getElementById("name");
+        var groupSelect = document.getElementById("group");
+        var schoolInput = document.getElementById("school");
+        var gpsBtn = document.getElementById("gps-btn");
+        var gpsBtnText = document.getElementById("gps-btn-text");
+        var gpsStatus = document.getElementById("gps-status");
+        var coordsBox = document.getElementById("coords");
+        var coordLat = document.getElementById("coord-lat");
+        var coordLng = document.getElementById("coord-lng");
+        var coordAcc = document.getElementById("coord-acc");
+        var mapLink = document.getElementById("map-link");
+        var preview = document.getElementById("preview");
+        var copyBtn = document.getElementById("copy-btn");
+        var waBtn = document.getElementById("wa-btn");
+        var copied = document.getElementById("copied");
+        var resetBtn = document.getElementById("reset-btn");
+
+        var locationData = null; // { lat, lng, accuracy, capturedAt }
+
+        function jakartaToday() {
+          try {
+            var parts = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Asia/Jakarta",
+              year: "numeric", month: "2-digit", day: "2-digit"
+            }).formatToParts(new Date());
+            var map = {};
+            parts.forEach(function (p) { map[p.type] = p.value; });
+            return map.year + "-" + map.month + "-" + map.day;
+          } catch (e) {
+            return "";
+          }
+        }
+
+        function markToday() {
+          var today = jakartaToday();
+          var radios = form.querySelectorAll('input[name="day"]');
+          radios.forEach(function (radio) {
+            var tag = radio.closest(".day-card").querySelector("[data-today]");
+            if (radio.getAttribute("data-date") === today) {
+              radio.checked = true;
+              if (tag) tag.hidden = false;
+            }
+          });
+        }
+
+        function selectedValue(name) {
+          var el = form.querySelector('input[name="' + name + '"]:checked');
+          return el ? el.value : "";
+        }
+
+        function formatWaktu(date) {
+          try {
+            var s = new Intl.DateTimeFormat("id-ID", {
+              timeZone: "Asia/Jakarta",
+              weekday: "long", day: "numeric", month: "long", year: "numeric",
+              hour: "2-digit", minute: "2-digit", second: "2-digit",
+              hour12: false
+            }).format(date);
+            return s.replace(/\./g, ":") + " WIB";
+          } catch (e) {
+            return date.toLocaleString("id-ID") + " WIB";
+          }
+        }
+
+        function setFieldState(fieldId, valid) {
+          document.getElementById(fieldId).classList.toggle("invalid", !valid);
+        }
+
+        function identityValid(showErrors) {
+          var nameOk = nameInput.value.trim().length >= 3;
+          var groupOk = groupSelect.value !== "";
+          var schoolOk = schoolInput.value.trim().length >= 3;
+          if (showErrors) {
+            setFieldState("field-name", nameOk);
+            setFieldState("field-group", groupOk);
+            setFieldState("field-school", schoolOk);
+          }
+          return nameOk && groupOk && schoolOk;
+        }
+
+        function buildText() {
+          var lat = locationData.lat.toFixed(6);
+          var lng = locationData.lng.toFixed(6);
+          var lines = [
+            "ABSEN GPS — UJI COBA PORTAL KKG",
+            "Kegiatan: Penyusunan Silabus Gerakan Sekolah Ramadhan",
+            "Hari: " + selectedValue("day"),
+            "Jam kegiatan: 09.00–11.30 WIB",
+            "Tempat: Dinas Pendidikan Kota Sungai Penuh",
+            "Nama: " + nameInput.value.trim(),
+            "Peran: " + selectedValue("role"),
+            "Kelompok: " + groupSelect.value,
+            "Sekolah/Instansi: " + schoolInput.value.trim(),
+            "Waktu absen: " + formatWaktu(locationData.capturedAt),
+            "Koordinat GPS: " + lat + ", " + lng,
+            "Ketepatan lokasi: ±" + Math.round(locationData.accuracy) + " meter",
+            "Peta: https://www.google.com/maps?q=" + lat + "," + lng
+          ];
+          return lines.join("\n");
+        }
+
+        function updatePreview() {
+          copied.classList.remove("show");
+          if (locationData && identityValid(false)) {
+            var text = buildText();
+            preview.value = text;
+            copyBtn.disabled = false;
+            waBtn.classList.remove("disabled");
+            waBtn.setAttribute("aria-disabled", "false");
+            waBtn.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+          } else {
+            preview.value = "";
+            copyBtn.disabled = true;
+            waBtn.classList.add("disabled");
+            waBtn.setAttribute("aria-disabled", "true");
+            waBtn.href = "#";
+          }
+        }
+
+        function setGpsStatus(message, kind) {
+          gpsStatus.textContent = message;
+          gpsStatus.className = "gps-status show " + kind;
+        }
+
+        gpsBtn.addEventListener("click", function () {
+          if (!identityValid(true)) {
+            setGpsStatus("Lengkapi dulu nama, kelompok, dan sekolah/instansi pada langkah 3.", "err");
+            var firstInvalid = form.querySelector(".field.invalid input, .field.invalid select");
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+          if (!("geolocation" in navigator)) {
+            setGpsStatus("HP/browser ini tidak mendukung GPS. Sampaikan ke admin atau ketua KKG.", "err");
+            return;
+          }
+          gpsBtn.disabled = true;
+          gpsBtnText.textContent = "Mengambil lokasi…";
+          setGpsStatus("Mencari sinyal GPS, mohon tunggu sebentar…", "ok");
+
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              locationData = {
+                lat: pos.coords.latitude,
+                lng: pos.coords.longitude,
+                accuracy: pos.coords.accuracy || 0,
+                capturedAt: new Date()
+              };
+              coordLat.textContent = locationData.lat.toFixed(6);
+              coordLng.textContent = locationData.lng.toFixed(6);
+              coordAcc.textContent = "±" + Math.round(locationData.accuracy) + " meter";
+              coordsBox.classList.add("show");
+              mapLink.href = "https://www.google.com/maps?q=" +
+                locationData.lat.toFixed(6) + "," + locationData.lng.toFixed(6);
+              mapLink.classList.add("show");
+              setGpsStatus("Lokasi berhasil diambil pada " + formatWaktu(locationData.capturedAt) + ". Lanjut ke langkah 5 untuk mengirim teks absen.", "ok");
+              gpsBtn.disabled = false;
+              gpsBtnText.textContent = "Ambil ulang lokasi GPS";
+              updatePreview();
+            },
+            function (err) {
+              gpsBtn.disabled = false;
+              gpsBtnText.textContent = "Ambil lokasi GPS saya";
+              var message = "Lokasi gagal diambil. Periksa GPS dan izin lokasi, lalu coba lagi.";
+              if (err && err.code === 1) {
+                message = "Izin lokasi ditolak. Izinkan akses lokasi untuk browser ini di pengaturan HP, lalu coba lagi.";
+              } else if (err && err.code === 3) {
+                message = "GPS terlalu lama merespons. Coba lagi di dekat jendela atau di luar ruangan.";
+              }
+              setGpsStatus(message, "err");
+            },
+            { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+          );
+        });
+
+        copyBtn.addEventListener("click", function () {
+          if (!preview.value) return;
+          function done() {
+            copied.classList.add("show");
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(preview.value).then(done, function () {
+              preview.select();
+              document.execCommand("copy");
+              done();
+            });
+          } else {
+            preview.select();
+            document.execCommand("copy");
+            done();
+          }
+        });
+
+        resetBtn.addEventListener("click", function () {
+          form.reset();
+          locationData = null;
+          coordsBox.classList.remove("show");
+          mapLink.classList.remove("show");
+          gpsStatus.className = "gps-status";
+          gpsStatus.textContent = "";
+          gpsBtnText.textContent = "Ambil lokasi GPS saya";
+          ["field-name", "field-group", "field-school"].forEach(function (id) {
+            document.getElementById(id).classList.remove("invalid");
+          });
+          markToday();
+          updatePreview();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        form.addEventListener("input", function () {
+          identityValid(false);
+          ["field-name", "field-group", "field-school"].forEach(function (id) {
+            document.getElementById(id).classList.remove("invalid");
+          });
+          updatePreview();
+        });
+        form.addEventListener("change", updatePreview);
+        form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+        markToday();
+        updatePreview();
+      })();
+    </script>
+  </body>
+</html>
